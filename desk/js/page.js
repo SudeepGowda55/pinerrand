@@ -10,6 +10,8 @@ const LEEDS = { name: "Leeds", lat: 53.7974, lon: -1.5437, box: [-1.65, 53.74, -
 const FIRST_NOTE = 5523715;
 const MOST_STOPS = 7;
 const REQUEST_LIMIT = 138;
+// How a note can point to a map edit made after it, likeliest to be answered already first.
+const TOUCHED = ["removed", "changeset", "edited"];
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const distance = (a, b) => Math.hypot((a.lon - b.lon) * Math.cos((a.lat * Math.PI) / 180), a.lat - b.lat) * 111320;
@@ -120,36 +122,38 @@ class Page {
     return this.evidence.get(id);
   }
 
-  /** The unread notes nearest to the middle of the map. */
+  /** The unread notes to read next: those a later map edit points to first, then the nearest to the middle of the map. */
   nextUnread(count) {
     const [lon, lat] = this.map.centre();
-    return [...this.notes.values()].filter((n) => !this.readings.has(n.id)).sort((a, b) => distance(a, { lon, lat }) - distance(b, { lon, lat })).slice(0, count).map((n) => n.id);
+    const rank = (n) => { const at = TOUCHED.indexOf(n.touched); return at < 0 ? TOUCHED.length : at; };
+    return [...this.notes.values()].filter((n) => !this.readings.has(n.id)).sort((a, b) => rank(a) - rank(b) || distance(a, { lon, lat }) - distance(b, { lon, lat })).slice(0, count).map((n) => n.id);
   }
 
-  /** Read notes one at a time with the note_reader agent. */
+  /** Read one note with the note_reader agent. Throws with the sentence to show when no verdict was filed. */
+  async readOne(id) {
+    const before = this.readings.get(id);
+    this.refusals.delete(id);
+    const evidence = await this.look(id);
+    const filed = () => this.readings.get(id) !== before;
+    let problem = "the model answered without filing a verdict.";
+    try { await runReader(this.engine, evidence, filed); } catch (error) { problem = error.message; }
+    if (!filed()) throw new Error(this.refusals.has(id) ? "its answer did not hold up against the evidence." : problem);
+  }
+
+  /** Read notes one at a time. A note that fails is tried once more, then left unread while the rest go on. */
   async read(ids) {
-    const engine = this.engine;
-    if (!engine) return this.say("The reader is still loading. Try again in a moment.");
+    if (!this.engine) return this.say("The reader is still loading. Try again in a moment.");
     if (this.busy.size) return;
     for (const id of ids) this.busy.add(id);
-    let done = 0;
-    try {
-      for (const id of ids) {
-        this.say(ids.length > 1 ? `Reading note ${id} against the map, ${ids.length - done} left…` : `Reading note ${id} against the map…`);
-        this.openId = id;
-        this.render();
-        const before = this.readings.get(id);
-        const evidence = await this.look(id);
-        await runReader(engine, evidence, () => this.readings.get(id) !== before);
-        if (this.readings.get(id) === before) throw new Error(`No verdict for note ${id}: its answer did not hold up against the evidence. The pin stays unread.`);
-        this.busy.delete(id);
-        done += 1;
-      }
-      this.say("");
-    } catch (error) {
-      this.say(`${done ? `Read ${done}. ` : ""}${error.message}`);
+    const failed = [];
+    for (const [i, id] of ids.entries()) {
+      this.say(ids.length > 1 ? `Reading note ${id} against the map, ${ids.length - i} left…` : `Reading note ${id} against the map…`);
+      this.openId = id;
+      this.render();
+      await this.readOne(id).catch(() => this.readOne(id)).catch((error) => failed.push(`Note ${id} stays unread: ${error.message}`));
+      this.busy.delete(id);
     }
-    this.busy.clear();
+    this.say(failed.join(" "));
     this.render();
   }
 

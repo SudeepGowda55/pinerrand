@@ -12,6 +12,7 @@ function el(tag, props = {}, ...children) {
 }
 
 const link = (href, text) => el("a", { href, target: "_blank", rel: "noreferrer", textContent: text });
+const CHANGESET = /(?:openstreetmap|osm)\.org\/(?:browse\/)?changeset\/(\d+)/g;
 const day = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 const clock = (iso) => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
 const clean = (text) => text.replace(/https?:\/\/\S+/g, "").replace(/via StreetComplete [\d.]+:?/g, "").replace(/Attached photo\(s\):/g, "").replace(/\n{2,}/g, "\n").trim();
@@ -36,7 +37,8 @@ function copyButton(text, label) {
 
 export function renderTally(page, visible) {
   $("#town-name").textContent = page.town.name;
-  $("#town-facts").textContent = `${visible.length} open notes. ${page.town.hidden} more hidden for personal details.`;
+  const first = visible.filter((n) => n.touched && !page.readings.has(n.id)).length;
+  $("#town-facts").textContent = `${visible.length} open notes. ${page.town.hidden} more hidden for personal details.${first ? ` ${first} unread ones point to a later map edit, so they are read first.` : ""}`;
   for (const look of ["already_mapped", "at_desk", "needs_visit", "unread"]) $(`#count-${look}`).textContent = page.count(look);
   const next = $("#read-next");
   next.disabled = page.busy.size > 0 || !page.count("unread");
@@ -92,7 +94,9 @@ export function renderCard(page) {
   const busy = page.busy.has(note.id);
   const parts = [
     el("header", {}, el("h2", {}, `Note ${note.id}`), el("span", {}, `opened ${day(note.opened)}`)),
-    ...note.comments.slice(0, 3).map((c) => clean(c.text)).filter(Boolean).map((text) => el("blockquote", {}, text)),
+    // What was reported, and the last two answers to it.
+    ...note.comments.filter((c, i, all) => i === 0 || i > all.length - 3).map((c) => clean(c.text)).filter(Boolean).map((text) => el("blockquote", {}, text)),
+    ...note.comments.slice(1).flatMap((c) => [...c.text.matchAll(CHANGESET)].map(([, id]) => el("p", { className: "proof" }, link(`https://www.openstreetmap.org/changeset/${id}`, "A mapper linked an edit here"), ` on ${day(c.date)}, ${clock(c.date)}.`))),
   ];
   if (busy) parts.push(el("p", { className: "busy" }, "Reading it against the map…"));
   else if (reading) parts.push(...verdictPart(page, note, reading));
