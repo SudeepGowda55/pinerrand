@@ -1,0 +1,30 @@
+:root { --lime: #8fa2ff; --lime-deep: #5a6ff0; --ink: #170a38; --mist: #eef0ff; --line: #cfd6ff; --quiet: #4a4270; --pink: #b3004b; }
+.plan { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 20px 48px; padding: 24px 20px 56px clamp(20px, 5vw, 80px); min-height: calc(100dvh - 72px); align-items: center; }
+h1 { font-size: clamp(44px, 5.6vw, 86px); padding-bottom: 8px; }
+form { display: grid; gap: 10px; justify-items: start; margin-top: 28px; }
+label { font-weight: 600; }
+textarea { font: 500 17px/1.6 var(--body); color: var(--ink); width: min(100%, 330px); padding: 12px 14px; border: 0; border-radius: 4px 14px 14px 14px; resize: vertical; background: #fff; }
+#says { font-weight: 600; min-height: 1.45em; }
+figure { margin: 0; }
+#loop { width: 100%; height: auto; max-height: 68dvh; display: block; overflow: visible; }
+.kerb { fill: none; stroke: #fff; stroke-width: 30; stroke-linejoin: round; stroke-linecap: round; }
+.route { fill: none; stroke: none; }
+.shoe { fill: var(--pink); opacity: 0; animation: tread .25s forwards; }
+@keyframes tread { to { opacity: 1; } }
+.flag circle { fill: var(--ink); }
+.flag text { fill: #fff; font: 700 20px var(--body); }
+figcaption dl { display: flex; flex-wrap: wrap; gap: 8px 34px; margin: 18px 0 8px; }
+figcaption dt { font-weight: 600; }
+figcaption dd { margin: 0; font: 400 clamp(26px, 3vw, 42px)/1.05 var(--display); }
+.credit { font-size: 14px; margin-top: 8px; }
+#ask { background: #fff; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 32px 48px; padding: 64px 20px 72px clamp(20px, 5vw, 80px); }
+#ask h2 { font-size: 34px; margin-bottom: 10px; }
+#ask p + h2 { margin-top: 36px; }
+#ask p { max-width: 46ch; }
+#agent-app { --ns-font: var(--body); --ns-bg: #fff; --ns-fg: var(--ink); --ns-primary: #3a2bb8; --ns-accent: #3a2bb8; --ns-border: var(--line); --ns-panelbg: #fff; --ns-msgbg: var(--mist); --ns-muted: var(--quiet); display: grid; gap: 8px; margin-top: 10px; }
+#agent-app.ns-composed-app [data-ns-slot=chat] { height: 520px; }
+#agent-app .ns-chat { background: var(--ns-bg); }
+#agent-app .ns-header { flex-wrap: wrap; }
+#agent-app input[type=checkbox], #agent-app input[type=radio] { width: auto; }
+#agent-app .ns-msg { overflow-wrap: break-word; }
+@media (max-width: 860px) { .plan, #ask { grid-template-columns: minmax(0, 1fr); padding-left: 16px; padding-right: 16px; } }
