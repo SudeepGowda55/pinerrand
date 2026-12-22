@@ -1,0 +1,50 @@
+.how .bar { position: fixed; z-index: 8; inset: 0 0 auto; }
+.how .bar::before { content: ""; position: absolute; inset: 0 0 -20px; z-index: -1; background: linear-gradient(var(--lime) 50%, #c9f04a00); }
+#day { position: relative; }
+#scene { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+#map, #dusk { position: absolute; inset: 0; }
+.no-map { font-size: 0; }
+#dusk { background: linear-gradient(#0b1270 10%, #1524e0); opacity: 0; pointer-events: none; }
+.maplibregl-ctrl-bottom-left { left: auto; right: 0; }
+.maplibregl-ctrl-attrib { background: #ffffffd9 !important; font-family: var(--body); }
+#scene h1 { position: absolute; left: clamp(16px, 4vw, 60px); top: 92px; font-size: clamp(40px, 6.6vw, 104px); max-width: 9ch; padding-bottom: .15em; }
+#clock { position: absolute; right: clamp(14px, 4vw, 60px); bottom: 30px; font: 400 clamp(64px, 15vw, 230px)/.9 var(--display); letter-spacing: -.03em; color: var(--ink); }
+#clock.late { color: #fff; }
+.tag-flag { display: block; background: var(--blue); color: #fff; font: 600 17px/1 var(--body); padding: 9px 13px; border-radius: 4px 12px 12px 12px; opacity: 0; translate: 0 -14px; transition: opacity .3s, translate .5s cubic-bezier(.3, 1.8, .5, 1); }
+.tag-flag.up { opacity: 1; translate: 0; }
+.chapter { position: relative; z-index: 3; width: min(430px, calc(100vw - 32px)); margin: 0 0 92vh clamp(16px, 4vw, 60px); padding: 22px 24px 24px; background: #fff; border-radius: 4px 18px 18px 18px; box-shadow: 0 24px 60px -18px #2b3d00a6; display: grid; gap: 10px; }
+.chapter::before { content: ""; position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 14%, #cfd6bd 26%); }
+.chapter[data-look=already_mapped]::before { background: radial-gradient(circle at 35% 30%, #fff 0 14%, var(--blue) 24%); }
+.chapter h2 { font-size: 30px; }
+.chapter:first-of-type { margin-top: -24vh; }
+.chapter blockquote { margin: 0; padding-left: 14px; border-left: 4px solid var(--lime-deep); }
+
+.paper { position: relative; z-index: 4; background: #fff; padding: 88px clamp(16px, 9vw, 150px) 96px; display: grid; gap: 18px; justify-items: start; }
+.paper > h2 { font-size: clamp(28px, 3.4vw, 46px); margin-top: 58px; }
+.paper p, .paper ul { max-width: 68ch; font-size: 18px; margin: 0; }
+.paper ul { padding-left: 20px; display: grid; gap: 8px; }
+.lead { display: grid; gap: 18px; }
+.lead h2 { font-size: clamp(36px, 6vw, 84px); max-width: 14ch; }
+.looks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; }
+.looks article { color: #fff; padding: 22px; border-radius: 4px 18px 18px 18px; background: var(--ink); display: grid; gap: 10px; align-content: start; }
+.looks [data-look=already_mapped] { background: var(--blue); }
+.looks [data-look=needs_visit] { background: var(--pink); }
+.looks h3 { font-size: 26px; }
+.looks p { font-size: 16.5px; }
+.looks code { color: var(--ink); }
+.aside { font-weight: 600; }
+#measured { width: 100%; display: grid; gap: 14px; }
+.row-of-pins { display: flex; flex-wrap: wrap; gap: 14px 10px; padding: 26px 22px 20px; background: var(--lime); border-radius: 18px; }
+.row-of-pins a { position: relative; width: 30px; height: 66px; transition: translate .3s cubic-bezier(.3, 1.8, .5, 1); }
+.row-of-pins a::before { content: ""; position: absolute; left: 14px; top: 22px; width: 2.5px; height: 42px; background: var(--ink); }
+.row-of-pins a::after { content: ""; position: absolute; left: 1px; top: 0; width: 29px; height: 29px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 13%, var(--ink) 23%); }
+.row-of-pins a[data-look=already_mapped]::after { background: radial-gradient(circle at 35% 30%, #fff 0 13%, var(--blue) 23%); }
+.row-of-pins a[data-look=needs_visit]::after { background: radial-gradient(circle at 35% 30%, #fff 0 13%, var(--pink-bright) 23%); }
+.row-of-pins a:hover { translate: 0 -7px; }
+@media (max-width: 860px) {
+  .looks { grid-template-columns: 1fr; }
+  #scene h1 { top: 80px; max-width: none; right: 16px; }
+  .maplibregl-ctrl-bottom-left { display: none; }
+  #clock { bottom: 22px; }
+  .chapter { margin-right: 16px; }
+}

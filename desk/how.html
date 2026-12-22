@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Pin Errand decides: the gravestone that waited</title>
+<meta name="description" content="How Pin Errand judges an open map note, told through one gravestone in Leeds that was mapped the same day it was reported and is still waiting.">
+<link rel="canonical" href="@@DESK@@/how">
+<meta property="og:title" content="How Pin Errand decides: the gravestone that waited">
+<meta property="og:description" content="How Pin Errand judges an open map note, told through one gravestone in Leeds that was mapped the same day it was reported and is still waiting.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="@@DESK@@/how">
+<meta property="og:image" content="@@DESK@@/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="agent-manifest" href="agent-manifest.json">
+<link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="how.css">
+<script type="module" src="js/motion.js"></script>
+<script type="module" src="js/how.js"></script>
+</head>
+<body class="how">
+<header class="bar">
+  <a class="mark" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13 9 23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="13.5" cy="7.5" r="6.5" fill="#ff0d6b"/><circle cx="11.4" cy="5.3" r="1.7" fill="#fff"/></svg>Pin Errand</a>
+  <nav aria-label="Site">
+    <a href="how" aria-current="page">How it decides</a>
+    <a href="@@WALK@@/" data-away>Walk Desk</a>
+    <a class="github" href="@@REPO@@" target="_blank" rel="noreferrer" aria-label="GitHub repository"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg></a>
+  </nav>
+</header>
+
+<main>
+  <section id="day" aria-label="One note in Bramley, from report to today">
+    <div id="scene">
+      <div id="map" aria-hidden="true"></div>
+      <div id="dusk" aria-hidden="true"></div>
+      <h1 class="pricked">The gravestone that waited</h1>
+      <p id="clock" aria-hidden="true">10:30</p>
+    </div>
+    <div class="chapter" data-look="unread">
+      <h2>Someone walks past</h2>
+      <p>17 September 2026, Bramley, Leeds. A mapper finds a gravestone that is not on the map. They drop a note with its inscription and two photos, and walk on.</p>
+      <blockquote>What appears to be some sort of gravestone with the message “Grateful to God for eight years of life and work in Bramley.”</blockquote>
+    </div>
+    <div class="chapter" data-look="already_mapped">
+      <h2>Someone maps it</h2>
+      <p>At 16:06 UTC the same day, <a href="https://www.openstreetmap.org/way/1516695385/history">the shape on the map</a> gains <code>grave=yes</code>. The change is even linked under the note. The errand is done.</p>
+    </div>
+    <div class="chapter" data-look="already_mapped">
+      <h2 id="last-title">Nobody closes the note</h2>
+      <p id="last-words">The next volunteer still has to open it, read it and look at the map to learn there is nothing left to do. <a href="https://www.openstreetmap.org/note/5523715">Note 5523715</a> was still open when we last looked, on 23 December 2026.</p>
+    </div>
+  </section>
+
+  <section class="paper">
+    <div class="lead">
+      <h2>One person’s town, about 450,000 notes</h2>
+      <p>OpenStreetMap had <a href="https://www.openstreetmap.org/user/Rub21/diary/409640">about 450,000 open notes</a> in November 2026. In the UK, volunteers counted <a href="https://community.openstreetmap.org/t/resolving-our-notes-tips-and-progress/145470">34,970, about 70% of them over a year old</a>. A mapper clearing their own town has to read each one to find out which kind it is.</p>
+    </div>
+
+    <h2>Three answers, and what each must prove</h2>
+    <div class="looks">
+      <article data-look="already_mapped"><h3>Already mapped</h3><p>Names one object near the pin and one tag on it. The page looks up that object’s history: the tag must have appeared <em>after</em> the note was written, or the answer is refused.</p></article>
+      <article data-look="at_desk"><h3>Fix from your desk</h3><p>Nobody has to go there. Gives the exact tag to type, such as <code>opening_hours=Mo-Fr 09:00-17:00</code>, or says what to look up and in which public source.</p></article>
+      <article data-look="needs_visit"><h3>Needs a walk</h3><p>Asks one question a passer-by can answer in under a minute. When the reader is unsure, this is the answer it must choose.</p></article>
+    </div>
+    <p class="aside">Every answer must quote the note word for word. The agent proposes; plain code on the page checks it, and a refused answer never colours a pin.</p>
+
+    <h2>What happened when it read Leeds</h2>
+    <div id="measured"></div>
+
+    <h2>Two sites, one walk</h2>
+    <p>Pin Errand does not plan routes. It asks <a href="@@WALK@@/">Walk Desk</a>, a separate site with its own agent. Before anything is sent, a card shows you the exact words: the positions of your stops and nothing else. Press Decline and Walk Desk is never contacted.</p>
+
+    <h2>What leaves your browser</h2>
+    <ul>
+      <li>The agents run in your browser. What you type and the public notes they read go to the model: OpenAI’s gpt-oss-120b on Groq, or Kimi K3.1 on Amazon Bedrock when Groq is busy.</li>
+      <li>Add your own key and those calls go to your provider instead.</li>
+      <li>Nothing is ever written to OpenStreetMap. You read the evidence, then you close the note there yourself, under your own name.</li>
+      <li>Notes that look as if they name a person’s phone, email or home are hidden and never read.</li>
+    </ul>
+
+    <h2>Who did this before</h2>
+    <p>The closest work is <a href="https://www.openstreetmap.org/user/Rub21/diary/409640">Rub21’s notes classifier</a> of November 2026. By its own description it sorts notes from the words of the first comment. Pin Errand starts from the other end: it checks the note against what the map shows today. <a href="https://streetcomplete.app/">StreetComplete</a> wrote many of the notes you see here.</p>
+    <p class="aside"><a href="./">Back to the map of Leeds</a></p>
+  </section>
+</main>
+</body>
+</html>
