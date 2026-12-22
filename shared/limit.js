@@ -16,7 +16,7 @@ async function bump(cache, key, seconds) {
   return count;
 }
 
-const PER_MINUTE = 14;
+const PER_MINUTE = 30;
 const PER_DAY = 160;
 const SITE_PER_DAY = 1500;
 

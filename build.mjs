@@ -4,6 +4,10 @@
 import { cp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { ActionRegistry } from "./vendor/agentify-website/runtime/actions.js";
+import { AgentNetwork } from "./vendor/agentify-website/runtime/kernel.js";
+import { buildToolTable } from "./vendor/agentify-website/runtime/runner.js";
 
 const target = process.argv[2] || "local";
 const config = JSON.parse(await readFile("sites.json", "utf8"));
@@ -35,7 +39,20 @@ async function fillTokens(folder) {
   }
 }
 
-const openings = [];
+/** Each agent's name, whole instructions and tool list, put together by the runtime itself so they match what it sends. */
+async function publishedAgents(site, out, network) {
+  const load = (file) => import(pathToFileURL(path.resolve(out, file)));
+  const isTop = site === "desk";
+  const { getTown, fileVerdict, getWalkRequest, showWalk } = isTop ? await load("js/tools.js") : {};
+  const tools = isTop ? [getTown, (await load("js/look.js")).lookAtNote, fileVerdict, getWalkRequest, showWalk] : [(await load("js/plan.js")).planWalk];
+  const actions = new ActionRegistry();
+  for (const tool of tools) actions.register({ base: urls[site], network: NETWORKS[site] }, { ...tool, availability: isTop ? "local-only" : "bridge" }, () => {});
+  const manifest = JSON.parse(await readFile(`${out}/agent-manifest.json`, "utf8"));
+  const ctx = { network: new AgentNetwork(network, NETWORKS[site]), actions, manifest, isTop, baseOrigin: urls[site], trace: { note() {} } };
+  return Promise.all(network.tools.filter((a) => a.instructions).map(async (a) => ({ name: a.name, instructions: a.instructions.trim(), tools: (await buildToolTable(ctx, a, [])).toolSchemas })));
+}
+
+const agents = [];
 for (const site of ["desk", "walk"]) {
   const out = path.join("out", target, site);
   await rm(out, { recursive: true, force: true });
@@ -48,8 +65,8 @@ for (const site of ["desk", "walk"]) {
   const name = NETWORKS[site];
   execFileSync("node", [`${SKILL}/scripts/build_network.mjs`, `${out}/${name}.hocon`, "--manifest", `${out}/agent-manifest.json`], { stdio: "inherit" });
   const network = JSON.parse(await readFile(`${out}/${name}.network.json`, "utf8"));
-  for (const agent of network.tools) if (agent.instructions) openings.push(agent.instructions.trim().slice(0, 90));
+  agents.push(...(await publishedAgents(site, out, network)));
 }
 // The proxy only runs agents these two sites publish. See desk/api/llm/v1/chat/completions.js.
-await writeFile(`out/${target}/desk/api/_lib/agents.js`, `export const OPENINGS = ${JSON.stringify(openings, null, 2)};\n`);
+await writeFile(`out/${target}/desk/api/_lib/agents.js`, `export const AGENTS = ${JSON.stringify(agents, null, 2)};\n`);
 console.log(`Built out/${target}/desk and out/${target}/walk`);
