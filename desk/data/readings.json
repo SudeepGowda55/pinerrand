@@ -1,6 +1,6 @@
 {
  "town": "Leeds",
- "read_on": "23 December 2026",
+ "read_on": "22 December 2026",
  "model": "Kimi K3.1 on Amazon Bedrock, because Groq's daily limit was used up",
  "refused": 2,
  "readings": [
