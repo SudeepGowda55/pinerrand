@@ -44,7 +44,6 @@ export function renderTally(page, visible) {
 
 function timeline(note, reading) {
   if (!reading.since) return null;
-  if (reading.before_note) return el("p", { className: "warn" }, `Look twice: the map already had this tag ${gap(reading.since, note.opened)} before the note was written.`);
   const sameDay = note.opened.slice(0, 10) === reading.since.slice(0, 10);
   return el("ol", { className: "timeline" },
     el("li", {}, el("b", {}, "Reported"), el("span", {}, `${day(note.opened)}, ${clock(note.opened)}`)),

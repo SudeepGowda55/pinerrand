@@ -157,13 +157,14 @@ class Page {
     const checked = checkVerdict(proposal, this.evidence.get(id));
     if (!checked.ok) return checked;
     const reading = checked.reading;
-    if (reading.tag) {
-      const { history } = await api("history", { ref: reading.object, tag: reading.tag, opened: this.evidence.get(id).note.opened }).catch(() => ({ history: null }));
-      if (history) {
-        reading.since = history.since;
-        reading.version = history.version;
-        reading.before_note = Date.parse(history.since) < Date.parse(this.evidence.get(id).note.opened);
-      }
+    if (reading.verdict === "already_mapped") {
+      // "Already mapped" means the map gained the tag after the note was written, not merely that it has it.
+      const { opened } = this.evidence.get(id).note;
+      const { history } = await api("history", { ref: reading.object, tag: reading.tag, opened }).catch(() => ({}));
+      if (!history) return { ok: false, reason: `Could not check when ${reading.object} gained ${reading.tag}. Choose needs_visit, or try another tag.` };
+      if (Date.parse(history.since) < Date.parse(opened)) return { ok: false, reason: `${reading.object} already had ${reading.tag} on ${history.since.slice(0, 10)}, before this note was written on ${opened.slice(0, 10)}, so it does not answer the note. Choose at_desk or needs_visit.` };
+      reading.since = history.since;
+      reading.version = history.version;
     }
     reading.read_at = new Date().toISOString();
     this.readings.set(id, reading);
