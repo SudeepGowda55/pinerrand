@@ -27,6 +27,7 @@ class Page {
     this.readings = new Map(Object.entries(store.get("readings", {})).map(([id, r]) => [Number(id), r]));
     this.evidence = new Map();
     this.refusals = new Map();
+    this.failed = new Set();
     this.stops = store.get("stops", []);
     this.busy = new Set();
     this.openId = null;
@@ -125,7 +126,7 @@ class Page {
   /** The unread notes to read next: those a later map edit points to first, then the nearest to the middle of the map. */
   nextUnread(count) {
     const [lon, lat] = this.map.centre();
-    const rank = (n) => { const at = TOUCHED.indexOf(n.touched); return at < 0 ? TOUCHED.length : at; };
+    const rank = (n) => { const at = TOUCHED.indexOf(n.touched); return this.failed.has(n.id) ? TOUCHED.length + 1 : at < 0 ? TOUCHED.length : at; };
     return [...this.notes.values()].filter((n) => !this.readings.has(n.id)).sort((a, b) => rank(a) - rank(b) || distance(a, { lon, lat }) - distance(b, { lon, lat })).slice(0, count).map((n) => n.id);
   }
 
@@ -150,7 +151,10 @@ class Page {
       this.say(ids.length > 1 ? `Reading note ${id} against the map, ${ids.length - i} left…` : `Reading note ${id} against the map…`);
       this.openId = id;
       this.render();
-      await this.readOne(id).catch(() => this.readOne(id)).catch((error) => failed.push(`Note ${id} stays unread: ${error.message}`));
+      await this.readOne(id).catch(() => this.readOne(id)).catch((error) => {
+        this.failed.add(id);
+        failed.push(`Note ${id} stays unread: ${error.message}`);
+      });
       this.busy.delete(id);
     }
     this.say(failed.join(" "));

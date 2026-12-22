@@ -30,6 +30,8 @@ body.app { height: 100dvh; overflow: hidden; }
 .tally [data-look=needs_visit] { background: var(--pink); color: #fff; }
 .actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .actions button { flex: 1 1 auto; }
+#first { margin-top: 8px; }
+#first:empty { display: none; }
 #says { min-height: 22px; margin: 10px 0 0; font-size: 14px; font-weight: 600; }
 #says:empty { min-height: 0; margin: 0; }
 
