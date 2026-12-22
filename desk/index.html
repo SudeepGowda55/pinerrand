@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pin Errand: which open map notes need a walk?</title>
+<meta name="description" content="Reads a town's open OpenStreetMap notes against the map as it is now, and sorts them: already mapped, fixable from a desk, or needs a walk.">
+<link rel="canonical" href="@@DESK@@/">
+<meta property="og:title" content="Pin Errand: which open map notes need a walk?">
+<meta property="og:description" content="Reads a town's open OpenStreetMap notes against the map as it is now, and sorts them: already mapped, fixable from a desk, or needs a walk.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="@@DESK@@/">
+<meta property="og:image" content="@@DESK@@/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="agent-manifest" href="agent-manifest.json">
+<link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="js/motion.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body class="app">
+<header class="bar">
+  <a class="mark" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13 9 23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="13.5" cy="7.5" r="6.5" fill="#ff0d6b"/><circle cx="11.4" cy="5.3" r="1.7" fill="#fff"/></svg>Pin Errand</a>
+  <nav aria-label="Site">
+    <a href="how">How it decides</a>
+    <a href="@@WALK@@/" data-away>Walk Desk</a>
+    <a class="github" href="@@REPO@@" target="_blank" rel="noreferrer" aria-label="GitHub repository"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg></a>
+  </nav>
+</header>
+
+<main>
+  <h1 class="unseen">Which of these open map notes needs a walk?</h1>
+  <div id="map" role="application" aria-label="Map of the town with one pin for each open note"></div>
+
+  <section class="sheet" aria-label="Notes and assistant">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-notes" aria-controls="notes" aria-selected="true" type="button">Notes</button>
+      <button role="tab" id="tab-ask" aria-controls="ask" aria-selected="false" type="button">Ask the desk</button>
+    </div>
+
+    <div id="notes" role="tabpanel" aria-labelledby="tab-notes">
+      <div class="town">
+        <div><h2 id="town-name">Leeds</h2><p id="town-facts">Reading the open notes…</p></div>
+        <form id="go"><label class="unseen" for="place">Another town</label><input id="place" name="place" placeholder="Another town" autocomplete="off" maxlength="80"><button type="submit" class="small">Go</button></form>
+      </div>
+      <dl class="tally">
+        <div data-look="already_mapped"><dd id="count-already_mapped">0</dd><dt>Already mapped</dt></div>
+        <div data-look="at_desk"><dd id="count-at_desk">0</dd><dt>From your desk</dt></div>
+        <div data-look="needs_visit"><dd id="count-needs_visit">0</dd><dt>Needs a walk</dt></div>
+        <div data-look="unread"><dd id="count-unread">0</dd><dt>Unread</dt></div>
+      </dl>
+      <div class="actions">
+        <button id="read-next" type="button" disabled>Read the next 3</button>
+        <button id="plan" type="button" class="pink" disabled>Plan my walk</button>
+      </div>
+      <p id="says" role="status"></p>
+      <article id="walk" hidden></article>
+      <article id="card"></article>
+    </div>
+
+    <div id="ask" role="tabpanel" aria-labelledby="tab-ask" hidden>
+      <p id="assistant-status" role="status">Connecting the assistant… If this stays, it could not load. The map and the pins still work.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="settings"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <p class="fine">The agents run in this browser. Your messages and the notes they read go to the model this site pays for, or to your own provider if you add a key. Nothing is ever written to OpenStreetMap.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

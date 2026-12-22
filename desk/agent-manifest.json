@@ -1,0 +1,60 @@
+{
+  "brand": "Pin Errand",
+  "networks": [
+    {
+      "name": "pin_errand",
+      "front_man": "desk",
+      "hocon": "./pin_errand.network.json",
+      "description": "Ask about a note, or ask me to plan your walk. I read notes against the map as it is now.",
+      "tags": ["openstreetmap", "maps", "volunteers"],
+      "sample_queries": [
+        "Is note 5523715 already on the map?",
+        "What have you sorted so far, and what still needs a walk?",
+        "Plan my walk",
+        "Close note 5523715 for me"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "/api/llm/v1",
+    "publisher_funded": true,
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": ["@@WALK@@"],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls Walk Desk only, after the visitor agrees on a card that lists the stops."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pin_errand",
+    "front_man": "desk",
+    "available": false,
+    "reason": "The agents run in the visitor's browser; there is no public MCP server."
+  },
+  "theme": { "primary": "#1c2bd9" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      { "network": "pin_errand", "front_man": "desk", "aliases": ["pin_errand", "desk"], "url": "pin_errand" }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_town", "look_at_note", "file_verdict", "get_walk_request", "show_walk"]
+  }
+}
