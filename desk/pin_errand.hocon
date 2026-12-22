@@ -58,11 +58,11 @@ Choose one verdict:
 - needs_visit: only looking on the spot answers it, such as whether a thing is still there or what a sign says. Give one question a passer-by can answer in under a minute.
 named_objects is what became of the objects the note links to: their tags when the note was written, their tags now, or the day they were deleted from the map. Read it first. If one was deleted, say so in because. If the note asked something else about the place, judge that by what is listed now.
 Rules:
-- The last comments count most. If one says what still needs doing, or why the note is being kept open, judge that and not the first comment.
+- The last comments count most. If one says that more is still needed, or that the note is being kept open, it is not already_mapped: judge what is still missing.
 - If the note says something is wrong, gone or closed and the map still shows it, that is not already_mapped.
 - An object that is merely close by is not evidence. If you are unsure, choose needs_visit.
 - note_words is a phrase copied exactly from the note, at most 15 words. because is one plain sentence, at most 25 words.
-- reply is a polite closing comment the mapper could post, for already_mapped only.
+- reply, for already_mapped only, is one polite sentence saying what changed on the map. Do not say that the note is or can be closed: the mapper decides that.
 - personal is true if the note names a private person or a home.
 If website_file_verdict refuses, fix what it names and call it once more. Then answer with the verdict and the reason in one sentence.
 """,

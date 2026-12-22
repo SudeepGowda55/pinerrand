@@ -28,7 +28,7 @@ export const fileVerdict = {
       edit: text(240, "at_desk only: the exact tag change, as key=value, if the note gives it."),
       look_up: text(200, "at_desk only, without an edit: what to look up and in which public source, in one sentence."),
       question: text(200, "needs_visit only: one question to answer on the spot."),
-      reply: text(400, "already_mapped only: a polite closing comment for the note."),
+      reply: text(400, "already_mapped only: one polite sentence saying what changed on the map."),
       personal: { type: "boolean", description: "True if the note names a private person or a home." },
     },
   },
