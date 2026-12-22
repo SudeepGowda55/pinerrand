@@ -23,7 +23,8 @@ function whenToLeave(weather, minutes, now = new Date()) {
     const [sunrise, sunset] = [weather.daily.sunrise[day], weather.daily.sunset[day]];
     if (time[i] < local || time[i] < sunrise || back(time[i]) > sunset) continue;
     const rain = precipitation.slice(i, i + Math.ceil(minutes / 60)).reduce((sum, mm) => sum + (mm || 0), 0);
-    options.push({ leave: time[i], back: back(time[i]), sunset, rain_mm: Math.round(rain * 10) / 10 });
+    const weekday = new Date(`${time[i]}Z`).toLocaleDateString("en-GB", { weekday: "long", timeZone: "UTC" });
+    options.push({ weekday, leave: time[i], back: back(time[i]), sunset, rain_mm: Math.round(rain * 10) / 10 });
   }
   options.sort((a, b) => a.rain_mm - b.rain_mm || a.leave.localeCompare(b.leave));
   return options[0] || null;
