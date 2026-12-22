@@ -64,7 +64,7 @@ function verdictPart(page, note, reading) {
     if (reading.reply) parts.push(el("div", { className: "draft" }, el("p", {}, reading.reply), copyButton(reading.reply, "Copy reply")));
   }
   if (reading.verdict === "at_desk") {
-    parts.push(el("div", { className: "draft" }, el("p", {}, el("code", {}, reading.edit)), copyButton(reading.edit, "Copy tag")));
+    parts.push(reading.edit ? el("div", { className: "draft" }, el("p", {}, el("code", {}, reading.edit)), copyButton(reading.edit, "Copy tag")) : el("p", { className: "question" }, reading.look_up));
     parts.push(el("p", {}, link(`${osm}/edit?note=${note.id}#map=19/${note.lat}/${note.lon}`, "Open the editor here")));
   }
   if (reading.verdict === "needs_visit") {
