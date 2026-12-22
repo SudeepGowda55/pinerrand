@@ -1,0 +1,73 @@
+{
+  "brand": "Walk Desk",
+  "networks": [
+    {
+      "name": "walk_desk",
+      "front_man": "walk_desk",
+      "hocon": "./walk_desk.network.json",
+      "description": "Give me two to seven map points and I will put them in walking order and say when to leave.",
+      "tags": [
+        "walking",
+        "routing"
+      ],
+      "sample_queries": [
+        "Loop these stops: 53.7997,-1.5492; 53.8010,-1.5450; 53.8030,-1.5520",
+        "Can you book me a taxi?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Walk Desk calls no other site. Any site may call it."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "walk_desk",
+    "front_man": "walk_desk",
+    "available": false,
+    "reason": "The agents run in the visitor's browser; there is no public MCP server."
+  },
+  "theme": {
+    "primary": "#8a1c4a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "walk_desk",
+        "front_man": "walk_desk",
+        "aliases": [
+          "walk_desk"
+        ],
+        "url": "walk_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "plan_walk"
+    ]
+  }
+}

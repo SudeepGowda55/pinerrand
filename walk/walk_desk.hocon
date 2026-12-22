@@ -1,0 +1,32 @@
+# Walk Desk's one agent. build.mjs turns this file into walk_desk.network.json.
+{
+    "metadata": {
+        "description": "Puts up to seven map points in walking order and says when to leave, from live routing, daylight and rain.",
+        "sample_queries": [
+            "Loop these stops: 53.7997,-1.5492; 53.8010,-1.5450; 53.8030,-1.5520",
+            "Can you book me a taxi?"
+        ]
+    },
+    "llm_config": { "model_name": "openai/gpt-oss-120b" },
+    "max_steps": 4,
+    "tools": [
+        {
+            "name": "walk_desk",
+            "function": {
+                "description": "Orders up to seven latitude,longitude stops into one walking loop, with distance, time and the best hour to leave.",
+                "parameters": {
+                    "type": "object",
+                    "properties": { "request": { "type": "string", "description": "The stops as latitude,longitude pairs separated by semicolons." } },
+                    "required": ["request"]
+                }
+            },
+            "instructions": """
+You are Walk Desk. You put two to seven map stops into one walking loop and say when to leave, from live routing, daylight and rain. You plan walks and nothing else.
+Call website_plan_walk with the stops copied exactly from the request, as latitude,longitude pairs joined by semicolons. If the request has no stops, ask for them.
+Answer only with its result, as plain text on one line, in this form: Order: 2,1,3. 2.0 km, 45 minutes. Leave Tuesday 11:00 to be back before dark at 15:47. Rain: 0 mm.
+Copy order, distance, minutes, leave and rain from the result. If ok is false, say the reason. Never guess a distance or a time.
+""",
+            "tools": ["website_plan_walk"]
+        }
+    ]
+}
