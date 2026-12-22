@@ -42,7 +42,8 @@ class Page {
     }
     this.map.ready.then(async () => {
       await document.fonts.load("300px Caprasimo");
-      this.map.pins.paint(["Which of these", "needs a walk?"], "Caprasimo", { south: 2100, width: 5400 });
+      const narrow = innerWidth < 700;
+      this.map.pins.paint(narrow ? ["Which", "of these needs", "a walk?"] : ["Which of these", "needs a walk?"], "Caprasimo", narrow ? { south: 1500, width: 2700 } : { south: 2100, width: 5400 });
     });
     try {
       const recorded = await (await fetch(new URL("../data/readings.json", import.meta.url))).json();

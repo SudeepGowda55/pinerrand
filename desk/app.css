@@ -89,6 +89,7 @@ body > dialog button { margin-right: 8px; }
   #map { position: absolute; height: 56dvh; inset: 0 0 auto; }
   .sheet { position: relative; right: 0; top: 0; bottom: auto; width: auto; margin: calc(56dvh - 18px) 0 0; border-radius: 18px 18px 0 0; min-height: 50dvh; }
   .app .maplibregl-ctrl-bottom-left { bottom: 18px; }
+  .app .maplibregl-ctrl-group { display: none; }
   [role=tabpanel] { overflow: visible; }
   #agent-app.ns-composed-app [data-ns-slot=chat] { height: 70dvh; }
 }

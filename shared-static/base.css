@@ -62,7 +62,7 @@ button:disabled { opacity: .42; cursor: default; }
 @keyframes fold-out { from { rotate: y 0deg; } to { rotate: y 90deg; } }
 @keyframes name { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01s !important; animation-delay: 0s !important; transition-duration: .01s !important; } }
-@media (max-width: 760px) { .bar { padding: 12px 14px; } .bar nav { gap: 14px; font-size: 14px; } .mark { font-size: 21px; } }
+@media (max-width: 760px) { .bar { padding: 12px 14px; } .bar { gap: 8px; } .bar nav { gap: 11px; font-size: 13.5px; } .bar nav a, .mark { white-space: nowrap; } .mark { font-size: 19px; gap: 4px; } .mark svg { width: 22px; } }
 
 /* Headlines are pricked through hole by hole, and the holes grow until they meet. */
 @property --hole { syntax: "<length>"; inherits: false; initial-value: 0px; }
