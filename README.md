@@ -91,11 +91,15 @@ Nine open Leeds notes have a changeset link in a reply, so a person has already 
 - In all four others, the thread itself says something is still missing.
 - The instructions were adjusted once after a trial run got 5515783 wrong, so this is not a blind test.
 
+### The hosted site
+
+On 23 December 2026 the live page read three unread notes in a row in 27 seconds, all three filed. In a second visit it planned a walk through seven pins: 31 seconds from opening the page to the finished loop, with Walk Desk's agent answering from its own site.
+
 ### Notes whose object changed
 
 Of the 370 notes shown, 3 link to an object deleted since, and 29 more link to one edited since. With the nine above, that makes 41 notes, and the page reads those first. On the three deletions the agent said "already mapped" once, for the bus stop. The other two ask something the deletion does not settle, and it said so. Answers can change between runs: in trial runs 4385306 also came out as already mapped.
 
-The [conformance validator](https://github.com/cognizant-ai-labs/agentic-web/tree/main/conformance), page check included, passed on both sites on 22 December 2026, served from a laptop. On Pin Errand its real model request was answered through the site's own proxy. On Walk Desk that one request was skipped, because it needs an Otari key.
+The [conformance validator](https://github.com/cognizant-ai-labs/agentic-web/tree/main/conformance), page check included, passed on both live sites on 23 December 2026. On Pin Errand its real model request was answered through the site's own proxy. On Walk Desk that one request was skipped, because it needs an Otari key.
 
 ## Real life
 
