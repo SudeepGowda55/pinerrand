@@ -109,7 +109,9 @@ The [conformance validator](https://github.com/cognizant-ai-labs/agentic-web/tre
 - It cannot see the photos attached to notes.
 - Hiding personal notes is a pattern match for phone numbers, emails and homes, plus the agent's own flag. It will miss some.
 - It follows links to nodes and ways, not relations, and at most four per note.
-- A visitor can still type anything to the paid model. The agents are told to refuse other work, and the size and call caps limit the cost.
+- One link to an object that never existed switches off the "read first" order for that town. Each note's own check still runs.
+- Someone who copies an agent's public instructions can still get off-topic answers out of the paid model: in a test the desk refused, but `note_reader` wrote FizzBuzz. The size and call caps limit the cost.
+- Groq is only the last resort for reading notes. The one read it served in the measured run ended without a verdict.
 - A town is a fixed box around its centre, up to a few hundred notes.
 
 ## Run it
