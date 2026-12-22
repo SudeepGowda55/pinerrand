@@ -4,7 +4,7 @@ People leave notes on OpenStreetMap: "there is a gravestone here", "this café h
 
 Pin Errand reads a town's open notes against the map **as it is now** and sorts each one into three:
 
-- **Already mapped**: names the object and the tag that answer the note, with the time it was added.
+- **Already mapped**: names the object and the tag that answer the note, with the time it was added. Or, for "this is not here", the day that object was deleted.
 - **Fix from your desk**: gives the exact tag to type, or what to look up and where.
 - **Needs a walk**: asks one question a passer-by can answer in under a minute.
 
@@ -14,7 +14,7 @@ It never writes to OpenStreetMap. You check the evidence and close the note your
 
 ## The note that explains it
 
-[Note 5523715](https://www.openstreetmap.org/note/5523715) reported a gravestone in Bramley, Leeds, at 10:30 UTC on 17 September 2026. [The shape on the map](https://www.openstreetmap.org/way/1516695385/history) gained `grave=yes` at 16:06 the same day. On 22 December 2026 the note was still open.
+[Note 5523715](https://www.openstreetmap.org/note/5523715) reported a gravestone in Bramley, Leeds, at 10:30 UTC on 17 September 2026. [The shape on the map](https://www.openstreetmap.org/way/1516695385/history) gained `grave=yes` at 16:06 the same day. Forty-one seconds later a mapper linked that edit in the note's own thread, with no words. On 22 December 2026 the note was still open.
 
 ## Who it is for
 
@@ -34,42 +34,66 @@ Two sites on the [Agentic Web MVP Profile 0.3](https://github.com/cognizant-ai-l
 
 One note, step by step:
 
-1. `desk/api/evidence.js` fetches the note and the 20 most relevant objects within about 80 m of it, by SQL on [Postpass](https://github.com/woodpeck/postpass).
+1. `desk/api/evidence.js` fetches the note, the history of any node or way it links to, and the 20 most relevant objects within about 80 m, by SQL on [Postpass](https://github.com/woodpeck/postpass).
 2. `note_reader` proposes a verdict through the `file_verdict` action.
 3. `desk/js/verdict.js` checks it. The quote must be in the note, the object must be in the list, and it must carry that tag.
-4. For "already mapped", `desk/js/page.js` reads the object's history. A tag older than the note is refused.
+4. For "already mapped", it also reads the object's history. A tag older than the note is refused. A deletion counts only for the object the note links to, and only after the note was written.
 5. Only then does the pin change colour.
 
 "Plan my walk" sends Walk Desk a line of coordinates and nothing else. Its agent answers with an order; Pin Errand then draws the loop from Walk Desk's own API and refuses an order that does not match it. Walk Desk's tool runs across sites through the runtime's action bridge.
 
+Other sites can call `/pin_errand` with a note's number. The bridge shares two reads, `look_at_note` and a `file_verdict` that runs the same checks and changes nothing on the page. On 22 December 2026 a test site on another local origin asked about note 4438465, and got "already mapped" with the deletion date.
+
 ### The model this site pays for
 
-`desk/api/llm/v1/chat/completions.js` runs `openai/gpt-oss-120b` on Groq, then Kimi K3.1 on Amazon Bedrock if Groq fails, tried up to three times. It
+`desk/api/llm/v1/chat/completions.js` runs Kimi K3.1 on Amazon Bedrock for `note_reader`, and `openai/gpt-oss-120b` on Groq for the chat. Each is the other's backup. It
 
 - ignores the browser's `Authorization` header and the model name it asks for;
-- answers only system prompts that start like one of the agents published here;
-- caps a request at 48 KB, the answer at 1,100 or 2,200 tokens, and calls at 14 a minute and 160 a day per IP, 1,500 a day in all.
+- answers only when the whole system prompt is one of the agents published here, and always sends that agent's own tools;
+- caps a request at 48 KB, the answer at 1,100 or 2,200 tokens, and calls at 30 a minute and 160 a day per IP, 1,500 a day in all.
 
 Bring your own key in "AI model settings" and calls go to your provider instead.
 
 ## Measured
 
-On 22 December 2026 `note_reader` read 16 open notes in Leeds: the gravestone, one office, and the 14 unread notes nearest the city centre. Groq's daily limit was used up, so Kimi K3.1 on Bedrock did all of this run, in 18 calls.
+### Sixteen notes in Leeds
+
+On 22 December 2026 `note_reader` read 16 open notes: the gravestone, one office, and 14 of the notes nearest the city centre. It took 19 model calls. Every filed verdict came from Kimi K3.1 on Bedrock. One call fell to Groq, filed nothing, and was asked again.
 
 | | Notes |
 |---|---|
-| Already mapped | 2 |
+| Already mapped | 4 |
 | Fix from your desk | 5 |
-| Needs a walk | 9 |
+| Needs a walk | 7 |
 | Proposed answers refused by the page | 2 |
 
-- Both "already mapped" answers hold up against OpenStreetMap's history. One is the gravestone. The other said "no bus stop here", and that stop was deleted from the map on 12 November 2026. The proof shown for it is weaker: it cites the crossing now mapped there, tagged in December 2024.
-- Both refused answers named something that was on the map years before the note was written.
-- Answers can change between runs. In an earlier run note 5591239 (a photo booth) came out as already mapped, and in this one as needing a walk.
+The four "already mapped" answers, checked by hand against OpenStreetMap's history:
+
+- **5523715**, the gravestone: `grave=yes` was added the same day.
+- **4438465**, "no bus stop here": that very stop was deleted on 12 November 2026.
+- **4936347**, "crossing removed for works": the linked crossing changed from traffic signals to unmarked on 12 November 2026.
+- **5591239**, a photo booth: debatable. A booth was added 2 m away, 19 seconds after a mapper asked "Are there two here?"
+
+Both refused answers named something that was on the map before the note was written. These are the readings you see on the first visit, in `desk/data/readings.json`.
+
+### Notes where a mapper linked an edit
+
+Nine open Leeds notes have a changeset link in a reply, so a person has already worked on them. That is the nearest thing to an answer key.
+
+| | Notes | |
+|---|---|---|
+| Already mapped | 5 | 5523715, 5507811, 5669062, 5523585, 5515780 |
+| Still needs work | 4 | 5524181 (drive-through roads), 5556212 (holiday hours), 5523594 (house numbers), 5515783 (more detail) |
+
+- In all five, the cited tag was added before the comment that links the edit: 10 to 41 seconds before in four of them.
+- In all four others, the thread itself says something is still missing.
+- The instructions were adjusted once after a trial run got 5515783 wrong, so this is not a blind test.
+
+### Notes whose object changed
+
+Of the 370 notes shown, 3 link to an object deleted since, and 29 more link to one edited since. With the nine above, that makes 41 notes, and the page reads those first. On the three deletions the agent said "already mapped" once, for the bus stop. The other two ask something the deletion does not settle, and it said so. Answers can change between runs: in trial runs 4385306 also came out as already mapped.
 
 The [conformance validator](https://github.com/cognizant-ai-labs/agentic-web/tree/main/conformance), page check included, passed on both sites on 22 December 2026, served from a laptop. On Pin Errand its real model request was answered through the site's own proxy. On Walk Desk that one request was skipped, because it needs an Otari key.
-
-These are the readings you see on the first visit, labelled with their date. They are in `desk/data/readings.json`.
 
 ## Real life
 
@@ -80,11 +104,12 @@ These are the readings you see on the first visit, labelled with their date. The
 
 ## Limits
 
-- It can be wrong. There is no answer key for these notes, so accuracy has not been measured.
+- It can be wrong. There is no full answer key for these notes, so overall accuracy has not been measured.
 - "Already mapped" proves that a tag appeared near the note after it was written, not that the mapper did it because of the note.
 - It cannot see the photos attached to notes.
 - Hiding personal notes is a pattern match for phone numbers, emails and homes, plus the agent's own flag. It will miss some.
-- The prompt check on the paid model compares only the opening words. The size and call caps are what limit the cost.
+- It follows links to nodes and ways, not relations, and at most four per note.
+- A visitor can still type anything to the paid model. The agents are told to refuse other work, and the size and call caps limit the cost.
 - A town is a fixed box around its centre, up to a few hundred notes.
 
 ## Run it
@@ -93,7 +118,7 @@ Node 22 or newer. Nothing to install to run it locally.
 
 ```sh
 node build.mjs local
-node --env-file=.env serve.mjs   # GROQ_API_KEY and, as the backup, AWS_BEARER_TOKEN_BEDROCK
+node --env-file=.env serve.mjs   # AWS_BEARER_TOKEN_BEDROCK for reading, GROQ_API_KEY for the chat
 ```
 
 Pin Errand is at http://127.0.0.1:4310, Walk Desk at http://localhost:4311. Without keys the map, the notes, the recorded readings and the Walk Desk form still work.
@@ -108,8 +133,7 @@ Pin Errand is at http://127.0.0.1:4310, Walk Desk at http://localhost:4311. With
 ## Next
 
 - Watch a town and tell its mapper when a new note is already answered.
-- Learn from closures: compare each verdict with how the note was finally closed, which gives the missing answer key.
-- Let other mapping sites call `/pin_errand` with a note number.
+- Learn from closures: compare each verdict with how the note was finally closed, which gives a full answer key.
 
 ## Credit
 
