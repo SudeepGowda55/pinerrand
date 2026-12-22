@@ -60,7 +60,9 @@ function wrapConsent(engine) {
       list.append(...lines.map((line) => Object.assign(document.createElement("li"), { textContent: line })));
       title.after(list);
       title.tabIndex = -1;
-      if (!document.activeElement || document.activeElement === document.body || document.activeElement.closest("#agent-app")) title.focus();
+      if (!document.activeElement || document.activeElement === document.body || document.activeElement.closest("#agent-app")) title.focus({ preventScroll: true });
+      // The added lines make the card taller, so bring its buttons back into view.
+      card.scrollIntoView({ block: "end" });
     }
     const decision = await answer;
     if (exact) page.asked.allowed = decision !== "decline";
