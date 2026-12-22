@@ -1,0 +1,5 @@
+{
+  "repo": "https://github.com/SudeepGowda55/pinerrand",
+  "local": { "desk": "http://127.0.0.1:4310", "walk": "http://localhost:4311" },
+  "live": { "desk": "", "walk": "" }
+}
