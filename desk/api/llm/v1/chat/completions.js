@@ -23,7 +23,8 @@ export async function POST(request) {
   if (refusal) return say(429, refusal);
 
   const tools = Array.isArray(body.tools) && body.tools.length ? { tools: body.tools, tool_choice: "auto" } : {};
-  for (const provider of PROVIDERS) {
+  for (const provider of [...PROVIDERS, { ...PROVIDERS[1], wait: 2500 }, { ...PROVIDERS[1], wait: 6000 }]) {
+    if (provider.wait) await new Promise((done) => setTimeout(done, provider.wait));
     const key = process.env[provider.key];
     if (!key) continue;
     let upstream;
@@ -32,7 +33,7 @@ export async function POST(request) {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
         body: JSON.stringify({ model: provider.model, messages, stream: true, ...tools, ...provider.extra }),
-        signal: AbortSignal.timeout(50_000),
+        signal: AbortSignal.timeout(40_000),
       });
     } catch (error) {
       console.error(`${provider.name}: ${error.name}`);
