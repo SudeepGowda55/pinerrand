@@ -18,7 +18,7 @@ async function bump(cache, key, seconds) {
 
 const PER_MINUTE = 30;
 const PER_DAY = 160;
-const SITE_PER_DAY = 1500;
+const SITE_PER_DAY = 500;
 
 /** Null when the call may go ahead, or the sentence the visitor reads. */
 export async function overLimit(request) {

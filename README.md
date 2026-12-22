@@ -12,6 +12,8 @@ Then it asks a second, separate site, **Walk Desk**, to turn the walk pins into 
 
 It never writes to OpenStreetMap. You check the evidence and close the note yourself.
 
+**Live:** [pinerrand.vercel.app](https://pinerrand.vercel.app), with its partner site at [walk-desk.vercel.app](https://walk-desk.vercel.app). No key or sign-in needed to read notes and plan a walk.
+
 ## The note that explains it
 
 [Note 5523715](https://www.openstreetmap.org/note/5523715) reported a gravestone in Bramley, Leeds, at 10:30 UTC on 17 September 2026. [The shape on the map](https://www.openstreetmap.org/way/1516695385/history) gained `grave=yes` at 16:06 the same day. Forty-one seconds later a mapper linked that edit in the note's own thread, with no words. On 22 December 2026 the note was still open.
@@ -50,7 +52,7 @@ Other sites can call `/pin_errand` with a note's number. The bridge shares two r
 
 - ignores the browser's `Authorization` header and the model name it asks for;
 - answers only when the whole system prompt is one of the agents published here, and always sends that agent's own tools;
-- caps a request at 48 KB, the answer at 1,100 or 2,200 tokens, and calls at 30 a minute and 160 a day per IP, 1,500 a day in all.
+- caps a request at 48 KB, the answer at 1,100 or 2,200 tokens, and calls at 30 a minute and 160 a day per IP, 500 a day in all.
 
 Bring your own key in "AI model settings" and calls go to your provider instead.
 
