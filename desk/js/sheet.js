@@ -39,7 +39,7 @@ export function renderTally(page, visible) {
   $("#town-name").textContent = page.town.name;
   const first = visible.filter((n) => n.touched && !page.readings.has(n.id)).length;
   $("#town-facts").textContent = `${visible.length} open notes. ${page.town.hidden} more hidden for personal details.`;
-  $("#first").textContent = first ? `${first} of them point to a map edit made since, so they are read first.` : "";
+  $("#first").textContent = first ? `${first} unread notes point to a later map edit, so they are read first.` : "";
   for (const look of ["already_mapped", "at_desk", "needs_visit", "unread"]) $(`#count-${look}`).textContent = page.count(look);
   const next = $("#read-next");
   next.disabled = page.busy.size > 0 || !page.count("unread");
