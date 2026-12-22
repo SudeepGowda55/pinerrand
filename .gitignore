@@ -7,3 +7,4 @@ out/
 *.mp4
 *.mov
 .DS_Store
+*.env

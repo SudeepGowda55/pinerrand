@@ -19,7 +19,7 @@
     "base_url": "/api/llm/v1",
     "publisher_funded": true,
     "mock": false,
-    "byok_router": "https://openrouter.ai/api/v1"
+    "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": ["@@WALK@@"],
   "peer_policy": {

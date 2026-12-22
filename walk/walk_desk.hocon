@@ -7,7 +7,7 @@
             "Can you book me a taxi?"
         ]
     },
-    "llm_config": { "model_name": "openai/gpt-oss-120b" },
+    "llm_config": { "model_name": "alibaba/qwen3.8-flash" },
     "max_steps": 4,
     "tools": [
         {
