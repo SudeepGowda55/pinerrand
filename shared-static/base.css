@@ -15,7 +15,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.05; m
 p { margin: 0; }
 a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
 code { font: inherit; font-weight: 600; background: var(--lime); padding: 1px 6px; border-radius: 5px; overflow-wrap: anywhere; }
-button, input { font: inherit; color: inherit; }
+:where(button, input) { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
