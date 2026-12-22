@@ -1,174 +1,215 @@
 {
  "town": "Leeds",
  "read_on": "22 December 2026",
- "model": "Kimi K3.1 on Amazon Bedrock, because Groq's daily limit was used up",
+ "model": "Kimi K3.1 on Amazon Bedrock",
  "refused": 2,
  "readings": [
   {
    "note": 5523715,
    "verdict": "already_mapped",
-   "note_words": "What appears to be some sort of gravestone",
-   "because": "The object at the note location is now tagged grave=yes and linked to John Gott's Wikipedia article.",
+   "note_words": "some sort of gravestone",
+   "because": "The way at the note location now carries grave=yes and subject references identifying John Gott, matching the reported gravestone.",
    "personal": false,
    "object": "way/1516695385",
    "metres": 0,
+   "reply": "John Gott’s gravestone is now mapped with grave=yes, stone material, and subject links to Wikipedia and Wikidata.",
    "tag": "grave=yes",
-   "reply": "Thanks for identifying the gravestone; it is now mapped with grave=yes and linked to John Gott.",
+   "changed": [],
    "since": "2026-09-17T16:06:13Z",
    "version": 2,
-   "read_at": "2026-12-22T19:07:46.154Z"
+   "read_at": "2026-12-22T21:26:05.036Z"
   },
   {
    "note": 4625824,
    "verdict": "needs_visit",
    "note_words": "1 East Parade has new tenants.",
-   "because": "The note reports new tenants without naming them, while the map still lists Zurich Financial Services, so current signage must be checked.",
+   "because": "The map still shows Zurich Financial Services, and the note gives no new tenant names to map at a desk.",
    "personal": false,
    "object": "node/4011811629",
    "metres": 0,
-   "question": "Which tenants are named on the entrance signs or directory at 1 East Parade, and is Zurich Financial Services still listed?",
-   "read_at": "2026-12-22T19:08:06.422Z"
+   "changed": [],
+   "question": "Is Zurich Financial Services still at 1 East Parade, and what tenant names are displayed now?",
+   "read_at": "2026-12-22T21:26:12.624Z"
   },
   {
    "note": 5664780,
    "verdict": "needs_visit",
    "note_words": "There are cycle stands around here, needs mapping",
-   "because": "No listed object maps bicycle parking, and the note does not identify the stands' exact location.",
+   "because": "No bicycle parking is mapped nearby, and the note does not give exact enough locations to add the stands from a desk.",
    "personal": false,
-   "question": "Where exactly are the cycle stands, and what type of stands are they?",
-   "read_at": "2026-12-22T19:08:21.881Z"
+   "changed": [],
+   "question": "Where exactly are the cycle stands around this point?",
+   "read_at": "2026-12-22T21:26:19.027Z"
   },
   {
    "note": 4438465,
    "verdict": "already_mapped",
    "note_words": "No bus stop here, this is one side of a zebra crossing",
-   "because": "The former bus-stop node is absent, and the way at this location is now mapped as a crossing.",
+   "because": "The reported bus stop node was deleted from the map on 2026-11-12, and the nearby mapped features are crossings.",
    "personal": false,
-   "object": "way/915248978",
-   "metres": 1,
-   "tag": "footway=crossing",
-   "reply": "Thank you; the bus stop has been removed and this location is now mapped as a crossing.",
-   "since": "2024-12-03T18:32:56Z",
-   "version": 6,
-   "read_at": "2026-12-22T19:08:39.445Z"
+   "object": "node/496715668",
+   "reply": "Thank you; the former City Square J bus stop node has been removed from the map.",
+   "removed": true,
+   "since": "2026-11-12T23:56:01Z",
+   "version": 14,
+   "changed": [
+    {
+     "ref": "node/496715668",
+     "on": "2026-11-12T23:56:01Z",
+     "deleted": true
+    }
+   ],
+   "read_at": "2026-12-22T21:26:23.643Z"
   },
   {
    "note": 5314577,
    "verdict": "needs_visit",
    "note_words": "Name of this cafe appears to have changed",
-   "because": "The current name tag alone does not confirm new signage or whether the café and entrance are positioned correctly.",
+   "because": "The note gives no new name, so the café's signage and entrance position still need confirmation on the spot.",
    "personal": false,
-   "question": "What name is shown on the café, and does its west-side entrance match the mapped building position?",
-   "read_at": "2026-12-22T19:08:57.460Z"
+   "object": "way/698693019",
+   "metres": 0,
+   "changed": [],
+   "question": "What name is shown on the café, and on which side of the building is its entrance?",
+   "read_at": "2026-12-22T21:26:32.071Z"
   },
   {
    "note": 5628810,
    "verdict": "needs_visit",
    "note_words": "This is a taxi circle for drop off and pickup",
-   "because": "The parking ticket machine remains mapped, and frequent layout changes make its current presence unclear without checking on site.",
+   "because": "The ticket machine remains mapped unchanged, and the reportedly changing taxi drop-off layout requires a current check on the ground.",
    "personal": false,
    "object": "node/8173049291",
    "metres": 0,
-   "question": "Is the parking ticket vending machine at this exact spot still present, or has it been removed?",
-   "read_at": "2026-12-22T19:09:13.417Z"
+   "changed": [],
+   "question": "Is the parking ticket vending machine still here, or has it been replaced by the taxi drop-off and pickup area?",
+   "read_at": "2026-12-22T21:26:39.373Z"
   },
   {
    "note": 5314698,
    "verdict": "needs_visit",
    "note_words": "New \"Federal Cafe\" somewhere around here",
-   "because": "No listed object is tagged Federal Cafe, and the note's vague location does not identify which building or unit should be edited.",
+   "because": "The note gives only an approximate location, and none of the nearby mapped objects identifies Federal Cafe.",
    "personal": false,
-   "question": "Which building or unit here is Federal Cafe in, and is that name displayed on its signage?",
-   "read_at": "2026-12-22T19:09:31.795Z"
+   "changed": [],
+   "question": "Which building or unit is the new Federal Cafe in?",
+   "read_at": "2026-12-22T21:26:47.364Z"
   },
   {
    "note": 4486398,
    "verdict": "at_desk",
    "note_words": "Is this busway open for general traffic outside of the specified times",
-   "because": "The current tags do not establish access outside 05:00–22:00, but the official traffic order should define the restriction.",
+   "because": "The linked way was deleted on 2026-09-27, and the current nearby ways give no hours, so the official restriction must be checked.",
    "personal": false,
-   "object": "way/854772030",
-   "metres": 2,
-   "look_up": "Look up the Traffic Regulation Order for The Headrow busway on Leeds City Council’s official website to determine permitted vehicles and hours.",
-   "read_at": "2026-12-22T19:09:52.051Z"
+   "changed": [
+    {
+     "ref": "way/1262381321",
+     "on": "2026-09-27T15:32:05Z",
+     "deleted": true
+    }
+   ],
+   "look_up": "Look up Leeds City Council's traffic regulation order for Westgate to determine the busway's operating hours and permitted vehicles.",
+   "read_at": "2026-12-22T21:26:56.558Z"
   },
   {
    "note": 5591239,
-   "verdict": "needs_visit",
-   "note_words": "Are there two here?",
-   "because": "The two nearby photo-booth nodes could be duplicates, so only an onsite check can confirm whether two separate booths exist.",
+   "verdict": "already_mapped",
+   "note_words": "photo booth",
+   "because": "A photo booth is mapped two metres away, and a second Photo-Me booth is mapped 29 metres away, answering the follow-up question.",
    "personal": false,
-   "question": "Are there two separate photo booths here, or just one that has been mapped twice?",
-   "read_at": "2026-12-22T19:10:07.529Z"
+   "object": "node/14316503000",
+   "metres": 2,
+   "reply": "The photo booth is now mapped, and a second Photo-Me booth is also shown nearby.",
+   "tag": "amenity=photo_booth",
+   "changed": [],
+   "since": "2026-10-24T18:30:25Z",
+   "version": 1,
+   "read_at": "2026-12-22T21:27:04.214Z"
   },
   {
    "note": 4936347,
-   "verdict": "needs_visit",
+   "verdict": "already_mapped",
    "note_words": "Crossing removed for works.",
-   "because": "The note reports removal, but the crossing remains mapped as unmarked, so its current presence and audible equipment require an on-site check.",
+   "because": "The linked object no longer describes a signalised crossing; it is now explicitly tagged as an unmarked crossing with no markings after the note.",
    "personal": false,
    "object": "node/10315510403",
    "metres": 0,
-   "question": "Is there a crossing here now, and if so, does it have audible signals for blind pedestrians?",
-   "read_at": "2026-12-22T19:10:23.665Z"
+   "reply": "The crossing has been updated from a signalised pelican crossing to an unmarked crossing on a raised table.",
+   "tag": "crossing=unmarked",
+   "changed": [
+    {
+     "ref": "node/10315510403",
+     "on": "2026-11-12T23:56:01Z",
+     "deleted": false
+    }
+   ],
+   "since": "2026-11-12T23:56:01Z",
+   "version": 2,
+   "read_at": "2026-12-22T21:27:12.526Z"
   },
   {
    "note": 5601113,
    "verdict": "at_desk",
-   "note_words": "How much do you need to pay to park here?",
-   "because": "The note gives only a vague price, while the operator's own website can answer the parking-cost question without a site visit.",
+   "note_words": "Couple quid, depends on time of year",
+   "because": "The note gives no exact tariff, so the current charges need checking on NCP's official website.",
    "personal": false,
    "object": "way/204559062",
    "metres": 0,
-   "look_up": "Look up the current hourly, daily and seasonal parking prices for NCP The Core on the official NCP website linked from way/204559062.",
-   "read_at": "2026-12-22T19:10:38.511Z"
+   "changed": [],
+   "look_up": "Look up the current parking tariffs, including any seasonal price differences, on NCP's official The Core car park website.",
+   "read_at": "2026-12-22T21:27:18.873Z"
   },
   {
    "note": 4208743,
    "verdict": "at_desk",
-   "note_words": "it may be the building outlines that need adjustment.",
-   "because": "The concern is possible building-outline error, which current aerial imagery can assess without a site visit.",
+   "note_words": "it may be the building outlines that need adjustment",
+   "because": "The bin positions appear plausible, but the suspected building-outline error can be checked using aerial imagery without a visit.",
    "personal": false,
-   "look_up": "Compare the affected building outlines and bin positions with current aerial imagery to identify which outlines need adjustment.",
-   "read_at": "2026-12-22T19:10:56.514Z"
+   "changed": [],
+   "look_up": "Compare the Trinity Leeds building outlines with current aerial imagery to see whether they extend over the waste bins.",
+   "read_at": "2026-12-22T21:27:27.573Z"
   },
   {
    "note": 5314701,
    "verdict": "needs_visit",
    "note_words": "Survey would be needed to update what the store currently is.",
-   "because": "The map still names the shop Bagel Nash, and the Bagel Factory website does not confirm its current identity.",
+   "because": "The bagel shop remains tagged Bagel Nash, and the latest comment says a survey is needed to identify its current name.",
    "personal": false,
    "object": "node/5632562235",
    "metres": 1,
-   "question": "What name is currently displayed on the bagel shop at unit 5 on Level C in The Light?",
-   "read_at": "2026-12-22T19:11:13.375Z"
+   "changed": [],
+   "question": "Which bagel shop, if any, is now at unit 5 on Level C of The Light?",
+   "read_at": "2026-12-22T21:27:35.325Z"
   },
   {
    "note": 3913763,
    "verdict": "at_desk",
-   "note_words": "add the boundaries of the various wards and suburbs",
-   "because": "Ward and suburb boundaries can be researched in authoritative open boundary data, so no site visit is needed.",
+   "note_words": "add the boundaries of the various wards and suburbs in the City of Leeds",
+   "because": "Ward and suburb boundaries can be researched from public boundary datasets without a visit, but the note gives no exact tags to apply.",
    "personal": false,
-   "look_up": "Look up Leeds ward and suburb boundaries in Leeds City Council and Office for National Statistics open boundary data.",
-   "read_at": "2026-12-22T19:11:31.239Z"
+   "changed": [],
+   "look_up": "Look up official Leeds ward boundaries in the Office for National Statistics Open Geography portal and suburb boundaries in Leeds City Council's open data.",
+   "read_at": "2026-12-22T21:27:42.004Z"
   },
   {
    "note": 4791890,
    "verdict": "at_desk",
    "note_words": "looks intentional - roxy ball room is a bowling pun",
-   "because": "The venues' official trading names and locations can be checked online without visiting either premises.",
+   "because": "The pub and bowling alley predate the note, so Roxy's official venue listings should confirm whether their different spellings and locations are intentional.",
    "personal": false,
-   "look_up": "Check Roxy's official venue pages to confirm whether the bowling alley is named Roxy Ball Room and the pub Roxy Ballroom, including their addresses.",
-   "read_at": "2026-12-22T19:11:52.203Z"
+   "changed": [],
+   "look_up": "Check Roxy Leisure's official venue pages for Roxy Ballroom and Roxy Ball Room in Leeds to confirm their names, addresses, and uses.",
+   "read_at": "2026-12-22T21:27:56.985Z"
   },
   {
    "note": 5314702,
    "verdict": "needs_visit",
    "note_words": "There's an indoor amusement arcade here now",
-   "because": "The miniature-golf tagging predates the note, so a visit is needed to confirm whether a separate indoor amusement arcade now exists.",
+   "because": "Junkyard Golf predates the note, so it cannot confirm whether the reported arcade is new or separate.",
    "personal": false,
-   "question": "Is there an indoor amusement arcade here separate from Junkyard Golf, and what is it called?",
-   "read_at": "2026-12-22T19:12:10.660Z"
+   "changed": [],
+   "question": "Is there a separate new indoor amusement arcade here, or does the note refer to Junkyard Golf?",
+   "read_at": "2026-12-22T21:28:11.752Z"
   }
  ]
 }

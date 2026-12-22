@@ -64,7 +64,7 @@
 
     <h2>Three answers, and what each must prove</h2>
     <div class="looks">
-      <article data-look="already_mapped"><h3>Already mapped</h3><p>Names one object near the pin and one tag on it. The page looks up that object’s history: the tag must have appeared <em>after</em> the note was written, or the answer is refused.</p></article>
+      <article data-look="already_mapped"><h3>Already mapped</h3><p>Names one object near the pin and one tag on it. The page looks up that object’s history: the tag must have appeared <em>after</em> the note was written, or the answer is refused. If the note says a thing is not there, the proof is the day that very object was deleted.</p></article>
       <article data-look="at_desk"><h3>Fix from your desk</h3><p>Nobody has to go there. Gives the exact tag to type, such as <code>opening_hours=Mo-Fr 09:00-17:00</code>, or says what to look up and in which public source.</p></article>
       <article data-look="needs_visit"><h3>Needs a walk</h3><p>Asks one question a passer-by can answer in under a minute. When the reader is unsure, this is the answer it must choose.</p></article>
     </div>
@@ -75,10 +75,11 @@
 
     <h2>Two sites, one walk</h2>
     <p>Pin Errand does not plan routes. It asks <a href="@@WALK@@/">Walk Desk</a>, a separate site with its own agent. Before anything is sent, a card shows you the exact words: the positions of your stops and nothing else. Press Decline and Walk Desk is never contacted.</p>
+    <p>It works the other way too. Any agentic site can call <code>@@DESK@@/pin_errand</code> with a note’s number and get a verdict that passed the same checks. That changes nothing on this page.</p>
 
     <h2>What leaves your browser</h2>
     <ul>
-      <li>The agents run in your browser. What you type and the public notes they read go to the model: OpenAI’s gpt-oss-120b on Groq, or Kimi K3.1 on Amazon Bedrock when Groq is busy.</li>
+      <li>The agents run in your browser. What you type and the public notes they read go to the model: Kimi K3.1 on Amazon Bedrock reads notes, OpenAI’s gpt-oss-120b on Groq runs the chat, and each stands in when the other is busy.</li>
       <li>Add your own key and those calls go to your provider instead.</li>
       <li>Nothing is ever written to OpenStreetMap. You read the evidence, then you close the note there yourself, under your own name.</li>
       <li>Notes that look as if they name a person’s phone, email or home are hidden and never read.</li>

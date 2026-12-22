@@ -93,7 +93,7 @@ async function showMeasured() {
     }
   }
   const words = document.createElement("p");
-  words.textContent = `On ${read_on} the agent read ${readings.length} open notes in Leeds, most of them nearest the city centre: ${count("already_mapped")} already mapped, ${count("at_desk")} fixable from a desk, ${count("needs_visit")} needing a walk. The page refused ${refused} answers along the way that did not hold up. Models: ${model}. There is no answer key for these notes, so this counts what it said, not how often it was right.`;
+  words.textContent = `On ${read_on} the agent read ${readings.length} open notes in Leeds, most of them nearest the city centre: ${count("already_mapped")} already mapped, ${count("at_desk")} fixable from a desk, ${count("needs_visit")} needing a walk. The page refused ${refused} answers along the way that did not hold up. Models: ${model}. There is no full answer key for these notes, so this counts what it said, not how often it was right.`;
   $("#measured").append(pins, words);
 }
 
