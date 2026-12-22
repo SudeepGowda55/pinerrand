@@ -41,14 +41,23 @@ export async function oneNote(id) {
   return isPersonal(note) ? null : note;
 }
 
-/** When one tag first appeared on one object. */
-export async function tagHistory(ref, tag) {
+/**
+ * When the map gained one tag, as {since, version}. If even the key came after the note was opened, that is the
+ * moment that counts, so a later tidy-up of the value does not hide it.
+ */
+export async function tagHistory(ref, tag, opened) {
   const [key, ...rest] = tag.split("=");
   const value = rest.join("=");
   const { elements } = await getJson(`${OSM}/${ref}/history.json`, 6 * HOUR);
-  const has = (e) => e.tags && (value ? e.tags[key] === value : key in e.tags);
-  if (!elements.length || !has(elements.at(-1))) return null;
-  let first = elements.length - 1;
-  while (first > 0 && has(elements[first - 1])) first -= 1;
-  return { ref, tag, since: elements[first].timestamp, version: elements[first].version, versions: elements.length };
+  const firstWith = (has) => {
+    if (!elements.length || !has(elements.at(-1))) return null;
+    let first = elements.length - 1;
+    while (first > 0 && has(elements[first - 1])) first -= 1;
+    return elements[first];
+  };
+  const withKey = firstWith((e) => e.tags && key in e.tags);
+  const withValue = firstWith((e) => e.tags?.[key] === value);
+  if (!withValue) return null;
+  const gained = opened && Date.parse(withKey.timestamp) > Date.parse(opened) ? withKey : withValue;
+  return { ref, tag, since: gained.timestamp, version: gained.version, versions: elements.length };
 }
