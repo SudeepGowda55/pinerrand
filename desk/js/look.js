@@ -11,11 +11,17 @@ export async function api(name, params) {
 }
 
 /** The part of the evidence a model needs, without positions or photo links. */
-export function forModel({ note, map_as_of, objects }) {
+export function forModel({ note, map_as_of, objects, named }) {
   return {
     note: note.id,
     opened: note.opened.slice(0, 10),
     note_text: note.comments.map((c) => c.text.slice(0, 500)),
+    named_objects: named.map((o) => ({
+      ref: o.ref,
+      ...(o.deleted ? { deleted_from_map: o.deleted.slice(0, 10) } : { last_edit: o.last_edit.slice(0, 10) }),
+      tags_when_note_was_written: o.tags_then || "not on the map yet",
+      ...(!o.deleted && { tags_now: o.tags_now }),
+    })),
     map_as_of,
     map_now: objects.map(({ ref, metres, tags }) => ({ ref, metres, tags })),
   };
@@ -23,7 +29,7 @@ export function forModel({ note, map_as_of, objects }) {
 
 export const lookAtNote = {
   name: "look_at_note",
-  description: "Read one open note by its number, with the objects OpenStreetMap shows within about 80 metres of it right now. Changes nothing.",
+  description: "Read one open note by its number, with the objects OpenStreetMap shows within about 80 metres of it right now, and what became of any object the note links to. Changes nothing.",
   effect: "read",
   inputSchema: {
     type: "object",

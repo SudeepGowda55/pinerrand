@@ -1,7 +1,7 @@
 // The page's state and every operation on it. The buttons and the agents call the same methods.
 import { NoMap, TownMap } from "./map.js";
 import { api } from "./look.js";
-import { VERDICTS, checkVerdict } from "./verdict.js";
+import { VERDICTS, proveVerdict } from "./verdict.js";
 import { runReader } from "./reader.js";
 import { renderCard, renderTally, renderWalk } from "./sheet.js";
 import { WALK } from "./sites.js";
@@ -24,6 +24,7 @@ class Page {
     this.notes = new Map();
     this.readings = new Map(Object.entries(store.get("readings", {})).map(([id, r]) => [Number(id), r]));
     this.evidence = new Map();
+    this.refusals = new Map();
     this.stops = store.get("stops", []);
     this.busy = new Set();
     this.openId = null;
@@ -155,18 +156,12 @@ class Page {
   /** File a proposed verdict, if it holds up. Agents call this as website_file_verdict. */
   async fileVerdict(proposal) {
     const id = proposal.note;
-    const checked = checkVerdict(proposal, this.evidence.get(id));
-    if (!checked.ok) return checked;
-    const reading = checked.reading;
-    if (reading.verdict === "already_mapped") {
-      // "Already mapped" means the map gained the tag after the note was written, not merely that it has it.
-      const { opened } = this.evidence.get(id).note;
-      const { history } = await api("history", { ref: reading.object, tag: reading.tag, opened }).catch(() => ({}));
-      if (!history) return { ok: false, reason: `Could not check when ${reading.object} gained ${reading.tag}. Choose needs_visit, or try another tag.` };
-      if (Date.parse(history.since) < Date.parse(opened)) return { ok: false, reason: `${reading.object} already had ${reading.tag} on ${history.since.slice(0, 10)}, before this note was written on ${opened.slice(0, 10)}, so it does not answer the note. Choose at_desk or needs_visit.` };
-      reading.since = history.since;
-      reading.version = history.version;
+    const checked = await proveVerdict(proposal, this.evidence.get(id));
+    if (!checked.ok) {
+      this.refusals.set(id, checked.reason);
+      return checked;
     }
+    const reading = checked.reading;
     reading.read_at = new Date().toISOString();
     this.readings.set(id, reading);
     store.set("readings", Object.fromEntries([...this.readings].filter(([, r]) => !r.recorded)));

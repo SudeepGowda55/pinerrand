@@ -4,10 +4,13 @@ const POSTPASS = "https://postpass.geofabrik.de/api/interpreter";
 const DULL = /^(source|created_by|ref:|check_date|survey|addr:(city|postcode|country)|name:[a-z]{2}|wikidata|wikipedia|fhrs|building:levels|roof:|naptan:|not:|was:source)/;
 const PLAIN = new Set(["highway", "building", "natural", "landuse", "barrier", "lit", "surface", "power"]);
 
+/** The tags worth reading, short enough for a model. */
+export const usefulTags = (tags) => Object.fromEntries(Object.entries(tags).filter(([k]) => !DULL.test(k)).slice(0, 12).map(([k, v]) => [k, String(v).slice(0, 60)]));
+
 const words = (text) => new Set(text.toLowerCase().match(/[\p{L}\d]{4,}/gu) || []);
 
-/** What the map shows within about 80 m of a point now, most useful objects first. */
-export async function mapNow({ lon, lat }, noteText, limit = 20) {
+/** What the map shows within about 80 m of a point now: the objects the note names, then the most useful others. */
+export async function mapNow({ lon, lat }, noteText, named) {
   const point = `ST_SetSRID(ST_MakePoint(${Number(lon)},${Number(lat)}),4326)`;
   const dLat = 0.00072;
   const dLon = dLat / Math.max(0.2, Math.cos((lat * Math.PI) / 180));
@@ -20,12 +23,13 @@ export async function mapNow({ lon, lat }, noteText, limit = 20) {
 
   const wanted = words(noteText);
   const objects = data.result.map((row) => {
-    const tags = Object.fromEntries(Object.entries(row.tags).filter(([k]) => !DULL.test(k)).slice(0, 12).map(([k, v]) => [k, String(v).slice(0, 60)]));
+    const ref = `${row.t === "N" ? "node" : "way"}/${row.id}`;
+    const tags = usefulTags(row.tags);
     const text = words(Object.entries(tags).flat().join(" ").replace(/_/g, " "));
     const shared = [...text].filter((w) => wanted.has(w)).length;
     const plain = Object.keys(tags).every((k) => PLAIN.has(k));
-    return { ref: `${row.t === "N" ? "node" : "way"}/${row.id}`, metres: Number(row.d), lon: Number(row.lon), lat: Number(row.lat), tags, score: shared * 40 + (tags.name ? 15 : 0) - (plain ? 40 : 0) - Number(row.d) };
+    return { ref, metres: Number(row.d), lon: Number(row.lon), lat: Number(row.lat), tags, score: (named.includes(ref) ? 10000 : 0) + shared * 40 + (tags.name ? 15 : 0) - (plain ? 40 : 0) - Number(row.d) };
   }).filter((o) => Object.keys(o.tags).length);
   objects.sort((a, b) => b.score - a.score);
-  return { map_as_of: data.postpass_properties.timestamp, total: objects.length, objects: objects.slice(0, limit).map(({ score, ...o }) => o) };
+  return { map_as_of: data.postpass_properties.timestamp, total: objects.length, objects: objects.slice(0, 20).map(({ score, ...o }) => o) };
 }

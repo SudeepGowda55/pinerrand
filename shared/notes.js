@@ -1,4 +1,5 @@
 import { getJson } from "./fetch.js";
+import { usefulTags } from "./nearby.js";
 
 const OSM = "https://api.openstreetmap.org/api/0.6";
 const HOUR = 3600;
@@ -27,11 +28,44 @@ function tidy(feature) {
 const iso = (date) => date.replace(" UTC", "Z").replace(" ", "T");
 const isPersonal = (note) => note.comments.some((c) => PERSONAL.some((p) => p.test(c.text)));
 
+const LINK = /(?:openstreetmap|osm)\.org\/(?:browse\/)?(node|way)\/(\d{1,14})/g;
+const CHANGESET = /(?:openstreetmap|osm)\.org\/(?:browse\/)?changeset\/\d+/;
+
+/** The nodes and ways a note links to, as refs. */
+export const namedRefs = (note) => [...new Set(note.comments.flatMap((c) => [...c.text.matchAll(LINK)].map(([, kind, id]) => `${kind}/${id}`)))];
+
+/** Refs edited or deleted after the note was written, with one request per kind of object. */
+async function touchedSince(notes) {
+  const named = notes.flatMap((note) => namedRefs(note).map((ref) => ({ note, ref })));
+  const now = new Map();
+  for (const kind of ["node", "way"]) {
+    // shortcut: OpenStreetMap takes about 700 ids a request, so links past that are not looked up; split the request for a bigger box.
+    const ids = [...new Set(named.filter((n) => n.ref.startsWith(kind)).map((n) => n.ref.split("/")[1]))].slice(0, 700);
+    if (!ids.length) continue;
+    const { elements } = await getJson(`${OSM}/${kind}s.json?${kind}s=${ids.join(",")}`, HOUR);
+    for (const e of elements) now.set(`${kind}/${e.id}`, e);
+  }
+  const touched = new Map();
+  for (const { note, ref } of named) {
+    const object = now.get(ref);
+    if (!object || Date.parse(object.timestamp) < Date.parse(note.opened)) continue;
+    if (object.visible === false) touched.set(note.id, "removed");
+    else if (!touched.has(note.id)) touched.set(note.id, "edited");
+  }
+  return touched;
+}
+
 /** Open notes in a box given as [west, south, east, north], with personal ones counted but not returned. */
 export async function notesInBox(box) {
   const data = await getJson(`${OSM}/notes.json?bbox=${box.join(",")}&closed=0&limit=1000`, HOUR);
   const all = data.features.map(tidy).filter((n) => n.comments.length);
   const notes = all.filter((n) => !isPersonal(n));
+  // The map was worked on after these notes were written, so they are the likeliest to be answered already.
+  const touched = await touchedSince(notes).catch((error) => { console.error(`linked objects: ${error.message}`); return new Map(); });
+  for (const note of notes) {
+    const linkedEdit = note.comments.slice(1).some((c) => CHANGESET.test(c.text));
+    note.touched = touched.get(note.id) === "removed" ? "removed" : linkedEdit ? "changeset" : touched.get(note.id);
+  }
   return { notes, hidden: all.length - notes.length, read_at: new Date().toISOString() };
 }
 
@@ -39,6 +73,29 @@ export async function notesInBox(box) {
 export async function oneNote(id) {
   const note = tidy(await getJson(`${OSM}/notes/${id}.json`, HOUR));
   return isPersonal(note) ? null : note;
+}
+
+/**
+ * What happened to one object since a note was written: its tags then and now, its last edit, and its deletion if
+ * it is gone. Null when OpenStreetMap has no such object.
+ */
+export async function objectSince(ref, opened) {
+  let elements;
+  try {
+    ({ elements } = await getJson(`${OSM}/${ref}/history.json`, HOUR));
+  } catch (error) {
+    if (error.status === 404) return null;
+    throw error;
+  }
+  const last = elements.at(-1);
+  const then = elements.filter((e) => Date.parse(e.timestamp) <= Date.parse(opened)).at(-1);
+  const gone = last.visible === false;
+  return {
+    ref, version: last.version, last_edit: last.timestamp,
+    deleted: gone ? last.timestamp : null,
+    tags_then: then?.tags ? usefulTags(then.tags) : null,
+    tags_now: gone ? null : usefulTags(last.tags || {}),
+  };
 }
 
 /**

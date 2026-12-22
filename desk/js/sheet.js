@@ -47,7 +47,7 @@ function timeline(note, reading) {
   const sameDay = note.opened.slice(0, 10) === reading.since.slice(0, 10);
   return el("ol", { className: "timeline" },
     el("li", {}, el("b", {}, "Reported"), el("span", {}, `${day(note.opened)}, ${clock(note.opened)}`)),
-    el("li", {}, el("b", {}, "Mapped"), el("span", {}, `${sameDay ? "same day" : day(reading.since)}, ${clock(reading.since)}`), el("small", {}, `${gap(note.opened, reading.since)} later`)),
+    el("li", {}, el("b", {}, reading.removed ? "Removed" : "Mapped"), el("span", {}, `${sameDay ? "same day" : day(reading.since)}, ${clock(reading.since)}`), el("small", {}, `${gap(note.opened, reading.since)} later`)),
     el("li", {}, el("b", {}, "Still open"), el("span", {}, `${gap(reading.since, new Date().toISOString())} on`)),
   );
 }
@@ -56,7 +56,10 @@ function verdictPart(page, note, reading) {
   const osm = "https://www.openstreetmap.org";
   const box = el("div", { className: "verdict", data: { look: reading.verdict } }, el("strong", {}, VERDICTS[reading.verdict].label), el("p", {}, reading.because));
   const parts = [box];
-  if (reading.object) {
+  for (const o of reading.changed || []) {
+    parts.push(el("p", { className: "proof" }, "The note links to ", link(`${osm}/${o.ref}/history`, o.ref), o.deleted ? `, deleted from the map on ${day(o.on)}.` : `, last edited on ${day(o.on)}, after the note.`));
+  }
+  if (reading.object && reading.metres !== undefined) {
     parts.push(el("p", { className: "proof" }, "On the map now: ", reading.tag ? el("code", {}, reading.tag) : null, reading.tag ? " on " : "", link(`${osm}/${reading.object}/history`, reading.object), `, ${reading.metres} m from the pin.`));
   }
   if (reading.verdict === "already_mapped") {
