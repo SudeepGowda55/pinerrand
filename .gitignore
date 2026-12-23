@@ -8,3 +8,4 @@ out/
 *.mov
 .DS_Store
 *.env
+!docs/pinerrand-demo.mp4
