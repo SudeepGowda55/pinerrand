@@ -67,10 +67,11 @@ blockquote { margin: 0; padding: 0 0 0 14px; border-left: 4px solid var(--lime-d
 /* The runtime's own chat. */
 #ask { display: flex; flex-direction: column; gap: 10px; padding: 14px; }
 #ask[hidden] { display: none; }
+#ask > * { flex: none; }
 #assistant-status { font-size: 14px; font-weight: 600; }
 .fine { font-size: 13px; color: var(--quiet); }
 #agent-app { --ns-font: var(--body); --ns-bg: #fff; --ns-fg: var(--ink); --ns-primary: #1524e0; --ns-accent: #1524e0; --ns-border: var(--line); --ns-panelbg: #fff; --ns-msgbg: var(--mist); --ns-muted: var(--quiet); display: grid; gap: 8px; }
-#agent-app.ns-composed-app [data-ns-slot=chat] { height: max(420px, calc(100dvh - 300px)); }
+#agent-app.ns-composed-app [data-ns-slot=chat] { height: max(340px, calc(100dvh - 440px)); }
 #agent-app .ns-chat { background: var(--ns-bg); min-height: 0 !important; }
 #agent-app .ns-header { flex-wrap: wrap; }
 #agent-app input[type=checkbox], #agent-app input[type=radio] { width: auto; }
