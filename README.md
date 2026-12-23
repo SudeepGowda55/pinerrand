@@ -12,6 +12,8 @@ Then it asks a second, separate site, **Walk Desk**, to turn the walk pins into 
 
 It never writes to OpenStreetMap. You check the evidence and close the note yourself.
 
+https://github.com/user-attachments/assets/06282b44-9482-4ff1-be33-13bab2c593b7
+
 **Live:** [pinerrand.vercel.app](https://pinerrand.vercel.app), with its partner site at [walk-desk.vercel.app](https://walk-desk.vercel.app). No key or sign-in needed to read notes and plan a walk.
 
 ## The note that explains it
